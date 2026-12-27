@@ -21,6 +21,7 @@
     --faint: #8D9DB6;
     --accent: #7CC4FF;   /* change this one value to re-colour the page */
     --on-accent: #0B1220;
+    --warn: #FFB27A;     /* risk signals in the agent illustrations */
     --display: 'Sora', sans-serif;
   }
 
@@ -171,10 +172,24 @@
   .job ul { flex: 999 1 480px; min-width: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--text-soft); }
 
   /* ---------- Agents ---------- */
-  .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .agent { padding: 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; transition: border-color .2s ease; }
   .agent:hover { border-color: var(--border-strong); }
   .agent .tag { font-family: var(--display); font-size: 13px; color: var(--accent); }
+  .agent { overflow: hidden; }
+  .agent-art { margin: -28px -28px 8px; aspect-ratio: 20 / 11; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+  .agent-art svg, .agent-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .agent-art text { font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; fill: var(--text-soft); }
+  .agent-art .panel { fill: var(--surface); stroke: var(--border-strong); }
+  .agent-art .rule { stroke: var(--border); fill: none; }
+  .agent-art .link { stroke: var(--border-strong); stroke-width: 2; fill: none; }
+  .agent-art .bar { fill: var(--border-strong); }
+  .agent-art .hi { fill: var(--accent); }
+  .agent-art .hi-line { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .agent-art .risk { fill: var(--warn); }
+  .agent-art .risk-line { stroke: var(--warn); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .agent-art .dash { stroke-dasharray: 2 8; }
+  .agent-art .on { fill: var(--on-accent); font-weight: 600; }
   .agent h3 { font-size: 19px; font-weight: 600; }
   .agent p { font-size: 15px; color: var(--muted); }
 
@@ -401,16 +416,34 @@
 <!-- ===== AI AGENTS ===== -->
 <section id="agents" class="wrap section">
   <div class="section-head">
-    <h2 class="display">AI agents I've built</h2>
+    <h2 class="display">AI agents I have built</h2>
     <span class="eyebrow">03 — Less busywork, earlier signals</span>
   </div>
   <div class="agents">
-    <article class="agent"><span class="tag">A1</span><h3>Renewal Intelligence</h3><p>Forecasts whether an account will renew or churn two quarters in advance, giving CSMs time to act on a retention plan.</p></article>
-    <article class="agent"><span class="tag">A2</span><h3>Call Summarizer</h3><p>Summarizes customer calls and keeps internal counterparts informed without manual effort.</p></article>
-    <article class="agent"><span class="tag">A3</span><h3>Call Talk Track</h3><p>Prepares value-driven talking points for CSMs ahead of customer conversations.</p></article>
-    <article class="agent"><span class="tag">A4</span><h3>Account Intel</h3><p>Monitors public news on accounts to flag expansion opportunities (product launches, acquisitions, partnerships, new funding) and threat signals (staff cuts, loss of funding).</p></article>
-    <article class="agent"><span class="tag">A5</span><h3>Churn Analysis</h3><p>Runs L1, L2 and L3 root cause analysis on churned accounts and draws lessons for next quarter.</p></article>
-    <article class="agent"><span class="tag">A6</span><h3>Account Usage</h3><p>Audits product usage at feature level and explains the story behind the data, so CSMs without a data background can catch threat signals that would otherwise go unnoticed.</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-1.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Forecast line splitting into renew and churn paths two quarters ahead"><rect class="panel" x="196" y="24" width="164" height="146" rx="10"/><path class="rule" d="M40 60H196"/><path class="rule" d="M40 100H196"/><path class="rule" d="M40 140H196"/><path class="hi-line" d="M40 124L92 108L144 114L196 96"/><path class="hi-line dash" d="M196 96C240 90 284 62 336 54"/><path class="risk-line dash" d="M196 96C240 104 284 132 336 142"/><circle class="hi" cx="196" cy="96" r="7"/><circle class="hi" cx="336" cy="54" r="6"/><circle class="risk" cx="336" cy="142" r="6"/><text x="326" y="46" text-anchor="end">Renew</text><text x="326" y="162" text-anchor="end">Churn</text><text x="196" y="196" text-anchor="middle">Today</text><text x="266" y="196" text-anchor="middle">+1 qtr</text><text x="336" y="196" text-anchor="middle">+2 qtrs</text></svg></div>
+      <span class="tag">A1</span><h3>Renewal Intelligence</h3><p>Forecasts whether an account will renew or churn two quarters in advance, giving CSMs time to act on a retention plan.</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-2.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Call audio waveform turned into a short written summary"><rect class="bar" x="32" y="101.0" width="6" height="18" rx="3"/><rect class="bar" x="44" y="90.0" width="6" height="40" rx="3"/><rect class="bar" x="56" y="77.0" width="6" height="66" rx="3"/><rect class="hi" x="68" y="62.0" width="6" height="96" rx="3"/><rect class="hi" x="80" y="81.0" width="6" height="58" rx="3"/><rect class="hi" x="92" y="54.0" width="6" height="112" rx="3"/><rect class="hi" x="104" y="71.0" width="6" height="78" rx="3"/><rect class="hi" x="116" y="88.0" width="6" height="44" rx="3"/><rect class="hi" x="128" y="66.0" width="6" height="88" rx="3"/><rect class="bar" x="140" y="84.0" width="6" height="52" rx="3"/><rect class="bar" x="152" y="95.0" width="6" height="30" rx="3"/><rect class="bar" x="164" y="102.0" width="6" height="16" rx="3"/><path class="link" d="M190 110H222M213 101L222 110L213 119"/><rect class="panel" x="240" y="36" width="128" height="148" rx="12"/><text x="256" y="64" text-anchor="start">Summary</text><path class="hi-line" d="M257 91l4 4l8 -9"/><rect class="bar" x="280" y="87" width="68" height="7" rx="3.5"/><path class="hi-line" d="M257 121l4 4l8 -9"/><rect class="bar" x="280" y="117" width="54" height="7" rx="3.5"/><path class="hi-line" d="M257 151l4 4l8 -9"/><rect class="bar" x="280" y="147" width="62" height="7" rx="3.5"/></svg></div>
+      <span class="tag">A2</span><h3>Call Summarizer</h3><p>Summarizes customer calls and keeps internal counterparts informed without manual effort.</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-3.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Numbered talking points prepared inside a speech bubble"><path class="panel" d="M72 28H328a16 16 0 0 1 16 16V152a16 16 0 0 1 -16 16H136L108 194V168H72a16 16 0 0 1 -16 -16V44a16 16 0 0 1 16 -16Z"/><circle class="hi" cx="88" cy="62" r="12"/><text x="88" y="67" text-anchor="middle" class="on">1</text><text x="114" y="67" text-anchor="start">Open with their goal</text><circle class="hi" cx="88" cy="98" r="12"/><text x="88" y="103" text-anchor="middle" class="on">2</text><text x="114" y="103" text-anchor="start">Show the value so far</text><circle class="hi" cx="88" cy="134" r="12"/><text x="88" y="139" text-anchor="middle" class="on">3</text><text x="114" y="139" text-anchor="start">Agree the next step</text></svg></div>
+      <span class="tag">A3</span><h3>Call Talk Track</h3><p>Prepares value-driven talking points for CSMs ahead of customer conversations.</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-4.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="News items on an account sorted into growth and threat signals"><rect class="panel" x="48" y="26" width="304" height="48" rx="12"/><circle class="hi" cx="76" cy="50" r="13"/><path d="M76 56V44M71 49L76 44L81 49" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="55" text-anchor="start">Product launch</text><text x="336" y="55" text-anchor="end">Expansion</text><rect class="panel" x="48" y="84" width="304" height="48" rx="12"/><circle class="hi" cx="76" cy="108" r="13"/><path d="M76 114V102M71 107L76 102L81 107" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="113" text-anchor="start">New funding</text><text x="336" y="113" text-anchor="end">Expansion</text><rect class="panel" x="48" y="142" width="304" height="48" rx="12"/><circle class="risk" cx="76" cy="166" r="13"/><path d="M76 172V160M71 165L76 160L81 165" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 76 166)"/><text x="102" y="171" text-anchor="start">Staff cuts</text><text x="336" y="171" text-anchor="end">Threat</text></svg></div>
+      <span class="tag">A4</span><h3>Account Intel</h3><p>Monitors public news on accounts to flag expansion opportunities (product launches, acquisitions, partnerships, new funding) and threat signals (staff cuts, loss of funding).</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-5.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Root cause tree tracing churn through levels L1, L2 and L3"><path class="link" d="M90 110H130M130 60V160M130 60H170M130 160H170M226 60H262M262 34V86M262 34H298M262 86H298M226 160H298"/><path class="risk-line" d="M90 110H130V60H170M226 60H262V86H298"/><rect class="risk" x="34" y="90" width="56" height="40" rx="10"/><text x="62" y="115" text-anchor="middle" class="on">L1</text><rect class="risk" x="170" y="40" width="56" height="40" rx="10"/><text x="198" y="65" text-anchor="middle" class="on">L2</text><rect class="panel" x="170" y="140" width="56" height="40" rx="10"/><text x="198" y="165" text-anchor="middle">L2</text><rect class="panel" x="298" y="16" width="56" height="36" rx="10"/><text x="326" y="39" text-anchor="middle">L3</text><rect class="risk" x="298" y="68" width="56" height="36" rx="10"/><text x="326" y="91" text-anchor="middle" class="on">L3</text><rect class="panel" x="298" y="142" width="56" height="36" rx="10"/><text x="326" y="165" text-anchor="middle">L3</text></svg></div>
+      <span class="tag">A5</span><h3>Churn Analysis</h3><p>Runs L1, L2 and L3 root cause analysis on churned accounts and draws lessons for next quarter.</p></article>
+    <article class="agent">
+      <!-- To use your own picture, replace this <svg> with: <img src="agent-6.png" alt="..."> -->
+      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Usage bars by feature with one low-usage feature flagged"><text x="36" y="51" text-anchor="start">Feature A</text><rect class="panel" x="120" y="37" width="220" height="18" rx="9"/><rect class="hi" x="120" y="37" width="190" height="18" rx="9"/><text x="36" y="93" text-anchor="start">Feature B</text><rect class="panel" x="120" y="79" width="220" height="18" rx="9"/><rect class="hi" x="120" y="79" width="156" height="18" rx="9"/><text x="36" y="135" text-anchor="start">Feature C</text><rect class="panel" x="120" y="121" width="220" height="18" rx="9"/><rect class="risk" x="120" y="121" width="44" height="18" rx="9"/><text x="36" y="177" text-anchor="start">Feature D</text><rect class="panel" x="120" y="163" width="220" height="18" rx="9"/><rect class="hi" x="120" y="163" width="120" height="18" rx="9"/><text x="178" y="135" text-anchor="start">Low usage</text></svg></div>
+      <span class="tag">A6</span><h3>Account Usage</h3><p>Audits product usage at feature level and explains the story behind the data, so CSMs without a data background can catch threat signals that would otherwise go unnoticed.</p></article>
   </div>
 </section>
 
@@ -449,7 +482,7 @@
 <!-- ===== BRANDS ===== -->
 <section class="brands" aria-labelledby="brands-title">
   <div class="wrap">
-    <h2 id="brands-title">Brands I've worked with</h2>
+    <h2 id="brands-title">Brands I have worked with</h2>
     <ul>
       <li>Coca-Cola</li><li>PepsiCo</li><li>Netflix</li><li>Lyft</li><li>lululemon</li>
       <li>Stanley Black &amp; Decker</li><li>Fiserv</li><li>Epson America</li><li>DaVinci</li><li>Tata Consumer Products</li>
@@ -461,7 +494,7 @@
 <section id="contact" class="wrap contact">
   <div class="contact-main">
     <span class="eyebrow">05 — Contact</span>
-    <h2 class="display">Let's grow your customers <span class="accent">together.</span></h2>
+    <h2 class="display">Let us grow your customers <span class="accent">together.</span></h2>
     <div class="btn-row">
       <a class="btn btn-accent" href="mailto:sarveshpgiri@gmail.com">sarveshpgiri@gmail.com</a>
       <a class="btn btn-ghost" href="tel:+918355957821">+91 83559 57821</a>
