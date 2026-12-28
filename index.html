@@ -194,15 +194,21 @@
   .agent p { font-size: 15px; color: var(--muted); }
 
   /* ---------- Toolkit + education ---------- */
-  .toolkit { display: flex; flex-wrap: wrap; gap: 48px; padding-bottom: 112px; }
-  .toolkit-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  .toolkit-main h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; }
-  .pills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
-  .pills li { padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
-  .pills.ai li { background: transparent; border-color: var(--accent); color: var(--accent); }
-  .pills .label { padding: 0; margin-right: 6px; background: none; border: 0; color: var(--faint); }
-  .edu { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
-  .edu-card { padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+  .section.toolkit { padding-top: 0; }
+  section#work, section#toolkit { scroll-margin-top: 124px; }
+  .skills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; border-bottom: 1px solid var(--border); }
+  .skill { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid var(--border); }
+  .skill h3 { font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--accent); }
+  .skill ul { list-style: none; padding: 0; color: var(--text-soft); }
+  .skill li { display: inline; }
+  .skill li:not(:last-child)::after { content: " · "; color: var(--faint); }
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .edu-title { grid-column: 1 / -1; font-family: var(--display); font-size: 22px; font-weight: 600; }
+  @media (max-width: 760px) { .skills, .edu { grid-template-columns: 1fr; } }
+  .edu-card { padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; gap: 20px; }
+  .edu-logo { flex: none; width: 72px; height: 72px; padding: 9px; border-radius: 14px; background: #FFFFFF; display: grid; place-items: center; }
+  .edu-logo img { display: block; width: 54px; height: 54px; object-fit: contain; }
+  .edu-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .edu-card h3 { font-size: 17px; font-weight: 600; }
   .edu-card .deg { font-size: 15px; color: var(--text-soft); }
   .edu-card .when { font-size: 14px; color: var(--faint); }
@@ -230,7 +236,174 @@
     .case-num { flex-basis: 100%; }
     .headshot { width: 220px; height: 220px; }
   }
+
+  /* ==================== ANIMATIONS ====================
+     Everything here only runs when <html> has the "anim" class, which the
+     script in <head> adds unless the visitor prefers reduced motion.
+     Speed: change --t. Remove this block and that script to switch it all off. */
+  :root { --t: .7s; --ease: cubic-bezier(.2, .7, .2, 1); }
+  .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+  .stat b, .case-num { font-variant-numeric: tabular-nums; }
+  .line, .line > span { display: block; }
+  .portrait { position: relative; line-height: 0; }
+  .portrait-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); pointer-events: none; }
+  .portrait-ring circle { fill: none; stroke: var(--accent); stroke-width: 1.1; }
+
+  @keyframes rise { from { opacity: 0; translate: 0 22px; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes line-up { from { translate: 0 110%; } }
+  @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  @keyframes wipe { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px -8px -8px -8px); } }
+  @keyframes pop { from { opacity: 0; scale: .4; } }
+  @keyframes slide-in { from { opacity: 0; translate: -18px 0; } }
+  @keyframes speak { 0% { scale: 1 .15; } 30% { scale: 1 1.12; } 55% { scale: 1 .5; } 80% { scale: 1 1.06; } 100% { scale: 1 1; } }
+  @keyframes ping { from { box-shadow: 0 0 0 0 rgba(124, 196, 255, .55); } to { box-shadow: 0 0 0 9px rgba(124, 196, 255, 0); } }
+
+  /* Hero, on load */
+  .anim .line { overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+  .anim .line > span { animation: line-up .9s var(--ease) backwards .1s; }
+  .anim .line + .line > span { animation-delay: .24s; }
+  .anim .hero .chip { animation: rise var(--t) var(--ease) backwards; }
+  .anim .hero .chip::before { animation: ping 1.4s ease-out 1.2s 3; }
+  .anim .hero-lede { animation: rise var(--t) var(--ease) backwards .45s; }
+  .anim .hero .btn-row { animation: rise var(--t) var(--ease) backwards .58s; }
+  .anim .headshot { border-color: transparent; animation: fade .9s ease backwards .2s; }
+  .anim .portrait-ring circle { animation: draw 1.3s var(--ease) backwards .35s; }
+  .anim .socials { animation: rise var(--t) var(--ease) backwards .7s; }
+  html:not(.anim) .portrait-ring { display: none; }
+
+  /* Sections, as they scroll into view */
+  .anim .reveal { opacity: 0; }
+  .anim .reveal.in { opacity: 1; animation: rise var(--t) var(--ease) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+
+  /* Sliding highlight in the navigation */
+  .anim .nav-links { position: relative; }
+  .nav-pill { position: absolute; left: 0; top: 4px; bottom: 4px; width: 116px; border-radius: 999px; background: var(--text); transition: transform .4s var(--ease); }
+  .anim .nav-links a { position: relative; }
+  .anim .nav-links a.active { background: transparent; }
+
+  /* Hover */
+  .anim .stat, .anim .agent, .anim .job { transition: transform .25s var(--ease), border-color .25s ease; }
+  .anim .case-num { transition: transform .25s var(--ease); }
+  @media (hover: hover) {
+    .anim .stat:hover, .anim .agent:hover { transform: translateY(-4px); }
+    .anim .job:hover { border-color: var(--border-strong); }
+    .anim .case:hover .case-num { transform: translateX(8px); }
+    .anim .btn-ghost:hover svg { transform: translateY(3px); }
+  }
+  .btn svg { transition: transform .2s ease; }
+
+  /* Mobile menu */
+  .anim .mobile-menu.open > * { animation: rise .35s var(--ease) backwards; }
+  .anim .mobile-menu.open > :nth-child(2) { animation-delay: .04s; }
+  .anim .mobile-menu.open > :nth-child(3) { animation-delay: .08s; }
+  .anim .mobile-menu.open > :nth-child(4) { animation-delay: .12s; }
+  .anim .mobile-menu.open > :nth-child(5) { animation-delay: .16s; }
+  .anim .mobile-menu.open > :nth-child(6) { animation-delay: .2s; }
+  .anim .mobile-menu.open > :nth-child(7) { animation-delay: .24s; }
+
+  /* Agent illustrations: each acts out what the agent does. Plays on scroll, replays on hover. */
+  .agent-art svg :not([transform]) { transform-box: fill-box; transform-origin: center; }
+  /* A1: history draws, then the forecast splits */
+  .play .a1-past { animation: draw .8s ease-in-out backwards .3s; }
+  .play.art-1 .dash { animation: wipe .9s ease-out backwards 1.15s; }
+  .play.art-1 circle { animation: pop .4s var(--ease) backwards 1s; }
+  .play.art-1 circle ~ circle { animation-delay: 1.9s; }
+  .play.art-1 text:nth-of-type(-n+2) { animation: fade .4s ease backwards 2s; }
+  /* A2: the call plays, then the notes are written */
+  .play.art-2 rect:nth-of-type(-n+12) { animation: speak 1.5s ease-in-out backwards calc(.25s + var(--n) * 45ms); }
+  .play.art-2 .link { animation: wipe .35s ease-out backwards 1.5s; }
+  .play.art-2 .hi-line { animation: wipe .3s ease-out backwards calc(1.8s + var(--n) * .3s); }
+  .play.art-2 rect:nth-of-type(n+14) { animation: wipe .4s ease-out backwards calc(1.85s + var(--n) * .3s); }
+  /* A3: talking points arrive in order */
+  .play.art-3 circle { animation: pop .4s var(--ease) backwards calc(.35s + var(--n) * .45s); }
+  .play.art-3 text { animation: slide-in .45s var(--ease) backwards calc(.4s + var(--n) * .45s); }
+  /* A4: news comes in, then gets labelled */
+  .play.art-4 svg > * { animation: slide-in .5s var(--ease) backwards calc(.3s + var(--n) * .35s); }
+  .play.art-4 text[text-anchor="end"] { animation: fade .4s ease backwards calc(.75s + var(--n) * .35s); }
+  /* A5: the root cause is traced level by level */
+  .play.art-5 .risk-line { animation: wipe 1.4s linear backwards .5s; }
+  .play.art-5 .risk, .play.art-5 .on { animation: pop .4s var(--ease) backwards calc(.3s + var(--n) * .65s); }
+  /* A6: usage fills up, the weak feature is flagged */
+  .play.art-6 .hi, .play.art-6 .risk { animation: wipe .9s var(--ease) backwards calc(.3s + var(--n) * .14s); }
+  .play.art-6 text:last-of-type { animation: pop .4s var(--ease) backwards 1.5s; }
+
+  /* ---------- Second layer ---------- */
+  /* Hero background: account dots. One turns orange (at risk), gets saved, and growth spreads from it. */
+  main { position: relative; z-index: 0; }
+  .signal-field {
+    position: absolute; top: 0; left: 0; width: 100%; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.25) 30%, #000 60%), linear-gradient(#000 65%, transparent);
+    mask-image: linear-gradient(100deg, rgba(0,0,0,.25) 30%, #000 60%), linear-gradient(#000 65%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  html:not(.anim) .signal-field { display: none; }
+  .anim .portrait { transition: transform .35s ease-out; }
+
+  /* Headings: words rise one after another */
+  .w { display: inline-block; }
+  .anim .reveal.in .w { animation: rise .6s var(--ease) backwards calc(.1s + var(--n) * 70ms); }
+
+  /* Résumé and email buttons: a light passes over */
+  .anim .btn-accent { position: relative; overflow: hidden; }
+  .anim .btn-accent::after {
+    content: ""; position: absolute; inset: 0; translate: -120% 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%);
+  }
+  @keyframes sheen { from { translate: -120% 0; } to { translate: 120% 0; } }
+  .anim .nav-cta::after { animation: sheen 1s ease-in-out 2.2s; }
+  .anim .btn-accent:hover::after { animation: sheen .8s ease-in-out; }
+
+  /* Cards: a soft light follows the cursor */
+  .glow { position: relative; }
+  .glow::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 196, 255, .13), transparent 70%);
+  }
+  @media (hover: hover) { .glow:hover::after { opacity: 1; } }
+
+  /* Case studies: divider lines draw across */
+  .anim .case { position: relative; }
+  .anim .case::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); opacity: 0; transform-origin: 0 50%; }
+  @keyframes trace { 0% { transform: scaleX(0); opacity: 1; } 65% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  .anim .case.in::after { animation: trace 1.6s var(--ease) calc(var(--i, 0) * 80ms + .15s); }
+
+  /* Experience: timeline fills while scrolling */
+  .anim .jobs { position: relative; padding-left: 40px; }
+  .anim .jobs::before, .anim .jobs::after { content: ""; position: absolute; left: 7px; top: 46px; bottom: 0; width: 2px; background: var(--border-strong); }
+  .anim .jobs::after { background: var(--accent); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+  .anim .job { position: relative; }
+  .anim .job::before {
+    content: ""; position: absolute; z-index: 1; left: -41px; top: 38px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg-alt); border: 2px solid var(--border-strong); transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .anim .job.reached::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(124, 196, 255, .18); }
+  /* Key figures get marked */
+  .anim .job strong { padding: 0 3px; margin: 0 -3px; border-radius: 4px; background: linear-gradient(rgba(124,196,255,.2), rgba(124,196,255,.2)) no-repeat 0 0 / 0 100%; transition: background-size .7s var(--ease) calc(var(--n, 0) * .18s + .2s); }
+  .anim .job.reached strong { background-size: 100% 100%; }
+
+  /* Brands */
+  @keyframes light { 40% { color: var(--text); } }
+  .anim .brands li.reveal.in { animation: rise var(--t) var(--ease) backwards calc(var(--i, 0) * 80ms), light 1.4s ease calc(var(--n) * 130ms + .5s); }
+  .brands li { transition: color .2s ease; }
+  .brands li:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .anim .jobs { padding-left: 26px; }
+    .anim .jobs::before, .anim .jobs::after { left: 4px; }
+    .anim .job::before { left: -28px; top: 32px; width: 12px; height: 12px; }
+    .signal-field { opacity: .55; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { .anim .reveal { opacity: 1; animation: none; } }
 </style>
+<script>
+  // Switch animations on, unless the visitor's device asks for reduced motion
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+  }
+</script>
 </head>
 <body>
 
@@ -271,15 +444,17 @@
     <a class="m-link" href="#contact"><span>Contact</span><span>05</span></a>
     <a class="btn btn-accent" href="SarveshGiri_CSM_Resume.pdf" download>Download résumé</a>
   </nav>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main>
+<canvas class="signal-field" aria-hidden="true"></canvas>
 
 <!-- ===== HERO ===== -->
 <section id="top" class="wrap hero">
   <div class="hero-main">
     <span class="chip">Senior CSM / Senior AI Outcome Manager at ThoughtSpot · 6 years in CS</span>
-    <h1 class="display">Retention first.<br><span class="accent">Expansion</span> follows.</h1>
+    <h1 class="display"><span class="line"><span>Retention first.</span></span> <span class="line"><span><span class="accent">Expansion</span> follows.</span></span></h1>
     <p class="hero-lede">AI-enabled Customer Success Manager who pairs data with relationships — and builds agents that let CS teams spot churn and growth signals early.</p>
     <div class="btn-row">
       <a class="btn btn-light" href="#contact">Get in touch</a>
@@ -290,7 +465,10 @@
   </div>
 
   <div class="hero-side">
-    <img class="headshot" src="download.jpeg" alt="Sarvesh Giri">
+    <div class="portrait">
+      <img class="headshot" src="download.jpeg" alt="Sarvesh Giri">
+      <svg class="portrait-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.45" pathLength="1"/></svg>
+    </div>
     <div class="socials">
       <a href="https://www.linkedin.com/in/sarvesh-giri" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://sarveshgiri.substack.com/" target="_blank" rel="noopener">Substack</a>
@@ -422,59 +600,90 @@
   <div class="agents">
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-1.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Forecast line splitting into renew and churn paths two quarters ahead"><rect class="panel" x="196" y="24" width="164" height="146" rx="10"/><path class="rule" d="M40 60H196"/><path class="rule" d="M40 100H196"/><path class="rule" d="M40 140H196"/><path class="hi-line" d="M40 124L92 108L144 114L196 96"/><path class="hi-line dash" d="M196 96C240 90 284 62 336 54"/><path class="risk-line dash" d="M196 96C240 104 284 132 336 142"/><circle class="hi" cx="196" cy="96" r="7"/><circle class="hi" cx="336" cy="54" r="6"/><circle class="risk" cx="336" cy="142" r="6"/><text x="326" y="46" text-anchor="end">Renew</text><text x="326" y="162" text-anchor="end">Churn</text><text x="196" y="196" text-anchor="middle">Today</text><text x="266" y="196" text-anchor="middle">+1 qtr</text><text x="336" y="196" text-anchor="middle">+2 qtrs</text></svg></div>
+      <div class="agent-art art-1"><svg viewBox="0 0 400 220" role="img" aria-label="Forecast line splitting into renew and churn paths two quarters ahead"><rect class="panel" x="196" y="24" width="164" height="146" rx="10"/><path class="rule" d="M40 60H196"/><path class="rule" d="M40 100H196"/><path class="rule" d="M40 140H196"/><path class="hi-line a1-past" pathLength="1" d="M40 124L92 108L144 114L196 96"/><path class="hi-line dash" d="M196 96C240 90 284 62 336 54"/><path class="risk-line dash" d="M196 96C240 104 284 132 336 142"/><circle class="hi" cx="196" cy="96" r="7"/><circle class="hi" cx="336" cy="54" r="6"/><circle class="risk" cx="336" cy="142" r="6"/><text x="326" y="46" text-anchor="end">Renew</text><text x="326" y="162" text-anchor="end">Churn</text><text x="196" y="196" text-anchor="middle">Today</text><text x="266" y="196" text-anchor="middle">+1 qtr</text><text x="336" y="196" text-anchor="middle">+2 qtrs</text></svg></div>
       <span class="tag">A1</span><h3>Renewal Intelligence</h3><p>Forecasts whether an account will renew or churn two quarters in advance, giving CSMs time to act on a retention plan.</p></article>
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-2.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Call audio waveform turned into a short written summary"><rect class="bar" x="32" y="101.0" width="6" height="18" rx="3"/><rect class="bar" x="44" y="90.0" width="6" height="40" rx="3"/><rect class="bar" x="56" y="77.0" width="6" height="66" rx="3"/><rect class="hi" x="68" y="62.0" width="6" height="96" rx="3"/><rect class="hi" x="80" y="81.0" width="6" height="58" rx="3"/><rect class="hi" x="92" y="54.0" width="6" height="112" rx="3"/><rect class="hi" x="104" y="71.0" width="6" height="78" rx="3"/><rect class="hi" x="116" y="88.0" width="6" height="44" rx="3"/><rect class="hi" x="128" y="66.0" width="6" height="88" rx="3"/><rect class="bar" x="140" y="84.0" width="6" height="52" rx="3"/><rect class="bar" x="152" y="95.0" width="6" height="30" rx="3"/><rect class="bar" x="164" y="102.0" width="6" height="16" rx="3"/><path class="link" d="M190 110H222M213 101L222 110L213 119"/><rect class="panel" x="240" y="36" width="128" height="148" rx="12"/><text x="256" y="64" text-anchor="start">Summary</text><path class="hi-line" d="M257 91l4 4l8 -9"/><rect class="bar" x="280" y="87" width="68" height="7" rx="3.5"/><path class="hi-line" d="M257 121l4 4l8 -9"/><rect class="bar" x="280" y="117" width="54" height="7" rx="3.5"/><path class="hi-line" d="M257 151l4 4l8 -9"/><rect class="bar" x="280" y="147" width="62" height="7" rx="3.5"/></svg></div>
+      <div class="agent-art art-2"><svg viewBox="0 0 400 220" role="img" aria-label="Call audio waveform turned into a short written summary"><rect style="--n:0" class="bar" x="32" y="101.0" width="6" height="18" rx="3"/><rect style="--n:1" class="bar" x="44" y="90.0" width="6" height="40" rx="3"/><rect style="--n:2" class="bar" x="56" y="77.0" width="6" height="66" rx="3"/><rect style="--n:3" class="hi" x="68" y="62.0" width="6" height="96" rx="3"/><rect style="--n:4" class="hi" x="80" y="81.0" width="6" height="58" rx="3"/><rect style="--n:5" class="hi" x="92" y="54.0" width="6" height="112" rx="3"/><rect style="--n:6" class="hi" x="104" y="71.0" width="6" height="78" rx="3"/><rect style="--n:7" class="hi" x="116" y="88.0" width="6" height="44" rx="3"/><rect style="--n:8" class="hi" x="128" y="66.0" width="6" height="88" rx="3"/><rect style="--n:9" class="bar" x="140" y="84.0" width="6" height="52" rx="3"/><rect style="--n:10" class="bar" x="152" y="95.0" width="6" height="30" rx="3"/><rect style="--n:11" class="bar" x="164" y="102.0" width="6" height="16" rx="3"/><path class="link" d="M190 110H222M213 101L222 110L213 119"/><rect class="panel" x="240" y="36" width="128" height="148" rx="12"/><text x="256" y="64" text-anchor="start">Summary</text><path class="hi-line" style="--n:0" d="M257 91l4 4l8 -9"/><rect style="--n:0" class="bar" x="280" y="87" width="68" height="7" rx="3.5"/><path class="hi-line" style="--n:1" d="M257 121l4 4l8 -9"/><rect style="--n:1" class="bar" x="280" y="117" width="54" height="7" rx="3.5"/><path class="hi-line" style="--n:2" d="M257 151l4 4l8 -9"/><rect style="--n:2" class="bar" x="280" y="147" width="62" height="7" rx="3.5"/></svg></div>
       <span class="tag">A2</span><h3>Call Summarizer</h3><p>Summarizes customer calls and keeps internal counterparts informed without manual effort.</p></article>
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-3.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Numbered talking points prepared inside a speech bubble"><path class="panel" d="M72 28H328a16 16 0 0 1 16 16V152a16 16 0 0 1 -16 16H136L108 194V168H72a16 16 0 0 1 -16 -16V44a16 16 0 0 1 16 -16Z"/><circle class="hi" cx="88" cy="62" r="12"/><text x="88" y="67" text-anchor="middle" class="on">1</text><text x="114" y="67" text-anchor="start">Open with their goal</text><circle class="hi" cx="88" cy="98" r="12"/><text x="88" y="103" text-anchor="middle" class="on">2</text><text x="114" y="103" text-anchor="start">Show the value so far</text><circle class="hi" cx="88" cy="134" r="12"/><text x="88" y="139" text-anchor="middle" class="on">3</text><text x="114" y="139" text-anchor="start">Agree the next step</text></svg></div>
+      <div class="agent-art art-3"><svg viewBox="0 0 400 220" role="img" aria-label="Numbered talking points prepared inside a speech bubble"><path class="panel" d="M72 28H328a16 16 0 0 1 16 16V152a16 16 0 0 1 -16 16H136L108 194V168H72a16 16 0 0 1 -16 -16V44a16 16 0 0 1 16 -16Z"/><circle style="--n:0" class="hi" cx="88" cy="62" r="12"/><text style="--n:0" x="88" y="67" text-anchor="middle" class="on">1</text><text style="--n:0" x="114" y="67" text-anchor="start">Open with their goal</text><circle style="--n:1" class="hi" cx="88" cy="98" r="12"/><text style="--n:1" x="88" y="103" text-anchor="middle" class="on">2</text><text style="--n:1" x="114" y="103" text-anchor="start">Show the value so far</text><circle style="--n:2" class="hi" cx="88" cy="134" r="12"/><text style="--n:2" x="88" y="139" text-anchor="middle" class="on">3</text><text style="--n:2" x="114" y="139" text-anchor="start">Agree the next step</text></svg></div>
       <span class="tag">A3</span><h3>Call Talk Track</h3><p>Prepares value-driven talking points for CSMs ahead of customer conversations.</p></article>
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-4.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="News items on an account sorted into growth and threat signals"><rect class="panel" x="48" y="26" width="304" height="48" rx="12"/><circle class="hi" cx="76" cy="50" r="13"/><path d="M76 56V44M71 49L76 44L81 49" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="55" text-anchor="start">Product launch</text><text x="336" y="55" text-anchor="end">Expansion</text><rect class="panel" x="48" y="84" width="304" height="48" rx="12"/><circle class="hi" cx="76" cy="108" r="13"/><path d="M76 114V102M71 107L76 102L81 107" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="113" text-anchor="start">New funding</text><text x="336" y="113" text-anchor="end">Expansion</text><rect class="panel" x="48" y="142" width="304" height="48" rx="12"/><circle class="risk" cx="76" cy="166" r="13"/><path d="M76 172V160M71 165L76 160L81 165" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 76 166)"/><text x="102" y="171" text-anchor="start">Staff cuts</text><text x="336" y="171" text-anchor="end">Threat</text></svg></div>
+      <div class="agent-art art-4"><svg viewBox="0 0 400 220" role="img" aria-label="News items on an account sorted into growth and threat signals"><rect style="--n:0" class="panel" x="48" y="26" width="304" height="48" rx="12"/><circle style="--n:0" class="hi" cx="76" cy="50" r="13"/><path style="--n:0" d="M76 56V44M71 49L76 44L81 49" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text style="--n:0" x="102" y="55" text-anchor="start">Product launch</text><text style="--n:0" x="336" y="55" text-anchor="end">Expansion</text><rect style="--n:1" class="panel" x="48" y="84" width="304" height="48" rx="12"/><circle style="--n:1" class="hi" cx="76" cy="108" r="13"/><path style="--n:1" d="M76 114V102M71 107L76 102L81 107" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text style="--n:1" x="102" y="113" text-anchor="start">New funding</text><text style="--n:1" x="336" y="113" text-anchor="end">Expansion</text><rect style="--n:2" class="panel" x="48" y="142" width="304" height="48" rx="12"/><circle style="--n:2" class="risk" cx="76" cy="166" r="13"/><path style="--n:2" d="M76 172V160M71 165L76 160L81 165" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 76 166)"/><text style="--n:2" x="102" y="171" text-anchor="start">Staff cuts</text><text style="--n:2" x="336" y="171" text-anchor="end">Threat</text></svg></div>
       <span class="tag">A4</span><h3>Account Intel</h3><p>Monitors public news on accounts to flag expansion opportunities (product launches, acquisitions, partnerships, new funding) and threat signals (staff cuts, loss of funding).</p></article>
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-5.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Root cause tree tracing churn through levels L1, L2 and L3"><path class="link" d="M90 110H130M130 60V160M130 60H170M130 160H170M226 60H262M262 34V86M262 34H298M262 86H298M226 160H298"/><path class="risk-line" d="M90 110H130V60H170M226 60H262V86H298"/><rect class="risk" x="34" y="90" width="56" height="40" rx="10"/><text x="62" y="115" text-anchor="middle" class="on">L1</text><rect class="risk" x="170" y="40" width="56" height="40" rx="10"/><text x="198" y="65" text-anchor="middle" class="on">L2</text><rect class="panel" x="170" y="140" width="56" height="40" rx="10"/><text x="198" y="165" text-anchor="middle">L2</text><rect class="panel" x="298" y="16" width="56" height="36" rx="10"/><text x="326" y="39" text-anchor="middle">L3</text><rect class="risk" x="298" y="68" width="56" height="36" rx="10"/><text x="326" y="91" text-anchor="middle" class="on">L3</text><rect class="panel" x="298" y="142" width="56" height="36" rx="10"/><text x="326" y="165" text-anchor="middle">L3</text></svg></div>
+      <div class="agent-art art-5"><svg viewBox="0 0 400 220" role="img" aria-label="Root cause tree tracing churn through levels L1, L2 and L3"><path class="link" d="M90 110H130M130 60V160M130 60H170M130 160H170M226 60H262M262 34V86M262 34H298M262 86H298M226 160H298"/><path class="risk-line" d="M90 110H130V60H170M226 60H262V86H298"/><rect class="risk" style="--n:0" x="34" y="90" width="56" height="40" rx="10"/><text style="--n:0" x="62" y="115" text-anchor="middle" class="on">L1</text><rect class="risk" style="--n:1" x="170" y="40" width="56" height="40" rx="10"/><text style="--n:1" x="198" y="65" text-anchor="middle" class="on">L2</text><rect class="panel" x="170" y="140" width="56" height="40" rx="10"/><text x="198" y="165" text-anchor="middle">L2</text><rect class="panel" x="298" y="16" width="56" height="36" rx="10"/><text x="326" y="39" text-anchor="middle">L3</text><rect class="risk" style="--n:2" x="298" y="68" width="56" height="36" rx="10"/><text style="--n:2" x="326" y="91" text-anchor="middle" class="on">L3</text><rect class="panel" x="298" y="142" width="56" height="36" rx="10"/><text x="326" y="165" text-anchor="middle">L3</text></svg></div>
       <span class="tag">A5</span><h3>Churn Analysis</h3><p>Runs L1, L2 and L3 root cause analysis on churned accounts and draws lessons for next quarter.</p></article>
     <article class="agent">
       <!-- To use your own picture, replace this <svg> with: <img src="agent-6.png" alt="..."> -->
-      <div class="agent-art"><svg viewBox="0 0 400 220" role="img" aria-label="Usage bars by feature with one low-usage feature flagged"><text x="36" y="51" text-anchor="start">Feature A</text><rect class="panel" x="120" y="37" width="220" height="18" rx="9"/><rect class="hi" x="120" y="37" width="190" height="18" rx="9"/><text x="36" y="93" text-anchor="start">Feature B</text><rect class="panel" x="120" y="79" width="220" height="18" rx="9"/><rect class="hi" x="120" y="79" width="156" height="18" rx="9"/><text x="36" y="135" text-anchor="start">Feature C</text><rect class="panel" x="120" y="121" width="220" height="18" rx="9"/><rect class="risk" x="120" y="121" width="44" height="18" rx="9"/><text x="36" y="177" text-anchor="start">Feature D</text><rect class="panel" x="120" y="163" width="220" height="18" rx="9"/><rect class="hi" x="120" y="163" width="120" height="18" rx="9"/><text x="178" y="135" text-anchor="start">Low usage</text></svg></div>
+      <div class="agent-art art-6"><svg viewBox="0 0 400 220" role="img" aria-label="Usage bars by feature with one low-usage feature flagged"><text x="36" y="51" text-anchor="start">Feature A</text><rect class="panel" x="120" y="37" width="220" height="18" rx="9"/><rect class="hi" style="--n:0" x="120" y="37" width="190" height="18" rx="9"/><text x="36" y="93" text-anchor="start">Feature B</text><rect class="panel" x="120" y="79" width="220" height="18" rx="9"/><rect class="hi" style="--n:1" x="120" y="79" width="156" height="18" rx="9"/><text x="36" y="135" text-anchor="start">Feature C</text><rect class="panel" x="120" y="121" width="220" height="18" rx="9"/><rect class="risk" style="--n:2" x="120" y="121" width="44" height="18" rx="9"/><text x="36" y="177" text-anchor="start">Feature D</text><rect class="panel" x="120" y="163" width="220" height="18" rx="9"/><rect class="hi" style="--n:3" x="120" y="163" width="120" height="18" rx="9"/><text x="178" y="135" text-anchor="start">Low usage</text></svg></div>
       <span class="tag">A6</span><h3>Account Usage</h3><p>Audits product usage at feature level and explains the story behind the data, so CSMs without a data background can catch threat signals that would otherwise go unnoticed.</p></article>
   </div>
 </section>
 
 <!-- ===== TOOLKIT + EDUCATION ===== -->
-<section id="toolkit" class="wrap toolkit">
-  <div class="toolkit-main">
-    <div>
-      <span class="eyebrow">04 — Toolkit</span>
-      <h2 class="display" style="margin-top: 8px;">Technical enough to talk to engineers.</h2>
+<section id="toolkit" class="wrap section toolkit">
+  <div class="section-head">
+    <h2 class="display">Technical enough to talk to engineers.</h2>
+    <span class="eyebrow">04 — Toolkit</span>
+  </div>
+  <div class="skills">
+    <div class="skill">
+      <h3>Retention &amp; growth</h3>
+      <ul><li>Renewals &amp; retention</li><li>Churn reduction</li><li>Renewal forecasting</li><li>Risk mitigation</li><li>Expansion</li></ul>
     </div>
-    <ul class="pills">
-      <li class="label">Customer success</li><li>Renewals &amp; retention</li><li>Churn reduction</li><li>Expansion</li><li>Value realization</li><li>Success planning</li><li>Executive business reviews</li><li>Risk mitigation</li><li>Renewal forecasting</li><li>Customer health monitoring</li><li>Onboarding &amp; enablement</li><li>Product adoption</li><li>Scaled CS</li><li>Voice of the customer</li><li>Team leadership</li>
-    </ul>
-    <ul class="pills">
-      <li class="label">Technical</li><li>Gainsight</li><li>Salesforce CRM</li><li>SQL</li><li>R</li><li>Tableau</li><li>Google Analytics</li><li>Excel</li><li>Database management</li><li>APIs &amp; Postman</li><li>Kafka</li><li>HTML, CSS, JavaScript</li><li>JIRA &amp; Confluence</li><li>Microsoft Project</li><li>Visio &amp; Lucidchart</li><li>Agile &amp; Scrum</li><li>SDLC</li><li>SaaS &amp; PaaS</li><li>Operations management</li><li>Security &amp; risk compliance</li><li>Data protection &amp; privacy</li>
-    </ul>
-    <ul class="pills ai">
-      <li class="label">AI tools</li><li>ChatGPT</li><li>Gong</li><li>Chorus.ai</li><li>Glean</li><li>Notion AI</li>
-    </ul>
+    <div class="skill">
+      <h3>Data &amp; analytics</h3>
+      <ul><li>SQL</li><li>R</li><li>Tableau</li><li>Google Analytics</li><li>Excel</li><li>Database management</li></ul>
+    </div>
+    <div class="skill">
+      <h3>Customer outcomes</h3>
+      <ul><li>Value realization</li><li>Success planning</li><li>Executive business reviews</li><li>Customer health monitoring</li><li>Voice of the customer</li></ul>
+    </div>
+    <div class="skill">
+      <h3>Engineering</h3>
+      <ul><li>APIs &amp; Postman</li><li>Kafka</li><li>HTML, CSS, JavaScript</li><li>SDLC</li><li>SaaS &amp; PaaS</li></ul>
+    </div>
+    <div class="skill">
+      <h3>Adoption &amp; leadership</h3>
+      <ul><li>Onboarding &amp; enablement</li><li>Product adoption</li><li>Scaled CS</li><li>Team leadership</li></ul>
+    </div>
+    <div class="skill">
+      <h3>Delivery</h3>
+      <ul><li>JIRA &amp; Confluence</li><li>Microsoft Project</li><li>Visio &amp; Lucidchart</li><li>Agile &amp; Scrum</li><li>Operations management</li></ul>
+    </div>
+    <div class="skill">
+      <h3>CS platforms &amp; AI tools</h3>
+      <ul><li>Gainsight</li><li>Salesforce CRM</li><li>ChatGPT</li><li>Gong</li><li>Chorus.ai</li><li>Glean</li><li>Notion AI</li></ul>
+    </div>
+    <div class="skill">
+      <h3>Security &amp; privacy</h3>
+      <ul><li>Security &amp; risk compliance</li><li>Data protection &amp; privacy</li></ul>
+    </div>
   </div>
   <div class="edu">
-    <span class="eyebrow">Education</span>
+    <h3 class="edu-title">Education</h3>
     <div class="edu-card">
-      <h3>University of Illinois Urbana-Champaign</h3>
-      <span class="deg">MS, Technology Management (Business Data Analytics)</span>
-      <span class="when">Aug 2020 – Aug 2021 · Champaign, IL</span>
+      <!-- To use a file from your repository instead, change src to its name, e.g. src="logo.png" -->
+      <span class="edu-logo"><img src="https://cdn.brand.illinois.edu/logos/block-i.svg" alt="" width="48" height="48" onerror="this.parentNode.remove()"></span>
+      <div class="edu-text">
+        <h3>University of Illinois Urbana-Champaign</h3>
+        <span class="deg">MS, Technology Management (Business Data Analytics)</span>
+        <span class="when">Aug 2020 – Aug 2021 · Champaign, IL</span>
+      </div>
     </div>
     <div class="edu-card">
-      <h3>University of Mumbai</h3>
-      <span class="deg">BE, Electronics &amp; Telecommunication Engineering</span>
-      <span class="when">Aug 2011 – May 2015 · Mumbai, India</span>
+      <!-- To use a file from your repository instead, change src to its name, e.g. src="logo.png" -->
+      <span class="edu-logo"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/University_of_Mumbai_coat_of_arms.svg/250px-University_of_Mumbai_coat_of_arms.svg.png" alt="" width="48" height="48" onerror="this.parentNode.remove()"></span>
+      <div class="edu-text">
+        <h3>University of Mumbai</h3>
+        <span class="deg">BE, Electronics &amp; Telecommunication Engineering</span>
+        <span class="when">Aug 2011 – May 2015 · Mumbai, India</span>
+      </div>
     </div>
   </div>
 </section>
@@ -545,6 +754,165 @@
       const el = document.getElementById(l.dataset.section);
       if (el) observer.observe(el);
     });
+  }
+
+  // ---------- Animations ----------
+  if (document.documentElement.classList.contains('anim')) {
+    // Number items inside a group so they can follow each other
+    const order = (parent, items) => document.querySelectorAll(parent).forEach(p => p.querySelectorAll(items).forEach((el, i) => el.style.setProperty('--n', i)));
+
+    // Split section headings into words
+    document.querySelectorAll('.section-head h2, .contact h2').forEach(h => {
+      const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach(node => {
+        const parts = document.createDocumentFragment();
+        node.data.split(/(\s+)/).filter(Boolean).forEach(part => {
+          if (!part.trim()) return parts.append(part);
+          const w = document.createElement('span');
+          w.className = 'w'; w.textContent = part; parts.append(w);
+        });
+        node.replaceWith(parts);
+      });
+    });
+    order('h2', '.w'); order('.job', 'strong'); order('.brands ul', 'li');
+
+    // Reveal content as it scrolls into view; items in a group follow each other
+    const groups = ['.stat', '.section-head', '.case', '.job', '.agent', '.skill', '.edu > *', '.brands h2, .brands li', '.contact-main > *'];
+    const counts = new Map();
+    const show = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach((e, i) => {
+        show.unobserve(e.target);
+        e.target.style.setProperty('--i', Math.min(i, 6));
+        e.target.classList.add('in');
+        const num = e.target.querySelector('.stat b, .case-num');
+        if (num) setTimeout(() => countUp(num), Math.min(i, 6) * 80);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(groups.join(',')).forEach(el => { el.classList.add('reveal'); show.observe(el); });
+
+    // Count each figure up to the value written in the HTML
+    function countUp(el) {
+      if (counts.has(el)) return;
+      const [, before, value, after] = el.textContent.match(/^(\D*)(\d+)(.*)$/) || [];
+      if (!value) return;
+      counts.set(el, true);
+      const final = el.textContent, start = performance.now(), length = 1200;
+      (function step(now) {
+        const p = Math.min(Math.max((now - start) / length, 0), 1);
+        el.textContent = p < 1 ? before + Math.round(value * (1 - Math.pow(1 - p, 3))) + after : final;
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+
+    // Agent illustrations: play when visible, replay on hover
+    const play = art => { art.classList.remove('play'); void art.offsetWidth; art.classList.add('play'); };
+    const playArt = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { playArt.unobserve(e.target); play(e.target); }
+    }), { threshold: 0.5 });
+    document.querySelectorAll('.agent').forEach(card => {
+      const art = card.querySelector('.agent-art');
+      playArt.observe(art);
+      card.addEventListener('mouseenter', () => {
+        if (art.classList.contains('play') && !art.getAnimations({ subtree: true }).some(a => a.playState === 'running')) play(art);
+      });
+    });
+
+    // Sliding highlight behind the active navigation link
+    const nav = document.querySelector('.nav-links');
+    const pill = document.createElement('span');
+    pill.className = 'nav-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    nav.prepend(pill);
+    const movePill = () => { const on = nav.querySelector('.active'); if (on) pill.style.transform = `translateX(${on.offsetLeft}px)`; };
+    movePill();
+    links.forEach(l => new MutationObserver(movePill).observe(l, { attributes: true, attributeFilter: ['class'] }));
+    addEventListener('resize', movePill);
+
+    // Reading progress line under the header, and the experience timeline
+    const jobs = document.querySelector('.jobs');
+    const bar = document.querySelector('.progress');
+    let queued = false;
+    const progress = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+      const box = jobs.getBoundingClientRect(), mark = innerHeight * 0.65;
+      jobs.style.setProperty('--p', Math.min(Math.max((mark - box.top - 46) / (box.height - 46), 0), 1));
+      jobs.querySelectorAll('.job').forEach(j => j.classList.toggle('reached', j.getBoundingClientRect().top + 46 < mark));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(progress); } }, { passive: true });
+    progress();
+
+    // Light that follows the cursor on cards
+    document.querySelectorAll('.stat:not(.featured), .agent, .job, .edu-card').forEach(card => {
+      card.classList.add('glow');
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', e.clientX - r.left + 'px');
+        card.style.setProperty('--my', e.clientY - r.top + 'px');
+      });
+    });
+
+    // Photo leans slightly towards the cursor
+    const hero = document.querySelector('.hero'), portrait = document.querySelector('.portrait');
+    if (matchMedia('(hover: hover)').matches) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        portrait.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+      });
+      hero.addEventListener('pointerleave', () => { portrait.style.transform = ''; });
+    }
+
+    // Hero background: an account turns at-risk, is saved, and growth spreads to its neighbours
+    const canvas = document.querySelector('.signal-field'), ctx = canvas.getContext('2d');
+    const GAP = 46, CYCLE = 4200;
+    let W = 0, H = 0, dots = [], target = null, began = 0, frame = 0;
+    const size = () => {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      W = document.documentElement.clientWidth; H = hero.offsetHeight + 60;
+      canvas.style.height = H + 'px';
+      canvas.width = W * ratio; canvas.height = H * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      dots = [];
+      for (let y = GAP / 2; y < H; y += GAP) for (let x = (W % GAP) / 2; x < W; x += GAP) dots.push({ x, y });
+      target = null;
+    };
+    const pick = now => {
+      const pool = dots.filter(d => d.x > W * 0.6 && d.x < W - 20 && d.y > 40 && d.y < H * 0.7);
+      target = pool[Math.floor(Math.random() * pool.length)] || dots[0];
+      began = now;
+    };
+    const circle = (x, y, r, color, alpha) => { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+    const draw = now => {
+      if (!target || now - began > CYCLE) pick(now);
+      const t = (now - began) / CYCLE;
+      const risk = Math.min(t / 0.15, 1);                       // turns orange
+      const saved = Math.min(Math.max((t - 0.35) / 0.08, 0), 1); // turns blue
+      const spread = Math.max((t - 0.4) / 0.6, 0);              // growth ripple
+      const radius = (1 - Math.pow(1 - spread, 2)) * 260, fade = 1 - spread;
+      ctx.clearRect(0, 0, W, H);
+      dots.forEach(d => {
+        const dist = Math.hypot(d.x - target.x, d.y - target.y);
+        const lift = spread > 0 && dist < radius ? fade * (1 - dist / 300) : 0;
+        if (lift > 0 && dist > 0 && dist < GAP * 1.5) {
+          ctx.globalAlpha = lift; ctx.strokeStyle = '#7CC4FF'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(target.x, target.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+        }
+        if (d !== target) circle(d.x, d.y, 1.5 + lift * 2.4, lift > 0 ? '#7CC4FF' : '#5B7196', 0.7 + lift * 0.3);
+      });
+      const out = Math.min((1 - t) / 0.12, 1);
+      circle(target.x, target.y, 1.5 + 3.5 * risk * out, '#FFB27A', 0.95 * (1 - saved) * risk);
+      circle(target.x, target.y, 1.5 + 3.5 * risk * out, '#7CC4FF', saved * (0.7 + 0.3 * out));
+      if (risk === 1 && saved === 0) { ctx.globalAlpha = 0.6; ctx.strokeStyle = '#FFB27A'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(target.x, target.y, 9 + 2 * Math.sin(now / 130), 0, 7); ctx.stroke(); }
+      frame = requestAnimationFrame(draw);
+    };
+    size();
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; size(); } });
+    // Only runs while the hero is on screen
+    new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) frame = requestAnimationFrame(draw); }).observe(hero);
   }
 </script>
 </body>
