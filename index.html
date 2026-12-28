@@ -422,19 +422,10 @@
   @keyframes stamp { 0% { opacity: 0; scale: .5; rotate: -14deg; } 65% { opacity: 1; scale: 1.07; rotate: 2deg; } 100% { scale: 1; rotate: 0deg; } }
   .anim .edu-card.in .edu-logo { animation: stamp .7s ease-out backwards calc(.25s + var(--i, 0) * 120ms); }
 
-  /* Contact: growth curve and underline */
-  .contact { position: relative; }
-  .contact-curve { position: absolute; z-index: -1; right: 28px; top: 70px; width: 44%; overflow: visible; }
-  .c-line { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: .55; stroke-linecap: round; }
-  .c-area { fill: var(--accent); opacity: .05; }
-  .contact-curve circle { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
-  .anim .contact-curve.in .c-line { animation: draw 1.8s ease-in-out backwards .3s; }
-  .anim .contact-curve.in .c-area { animation: fade 1s ease backwards 1.6s; }
-  .anim .contact-curve.in circle { animation: pop .45s var(--ease) backwards calc(.95s + var(--n) * .5s); }
+  /* Contact: underline */
   .contact h2 .accent { display: inline-block; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 4px; padding-bottom: .1em; }
   @keyframes underline { from { background-size: 0 4px; } }
   .anim .contact h2.in .accent { animation: underline .8s var(--ease) backwards .8s; }
-  @media (max-width: 900px) { .contact-curve { display: none; } }
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print { .anim .reveal { opacity: 1; animation: none; } }
@@ -742,11 +733,6 @@
 
 <!-- ===== CONTACT ===== -->
 <section id="contact" class="wrap contact">
-  <svg class="contact-curve" viewBox="0 0 520 300" aria-hidden="true">
-    <path class="c-area" d="M0 280C90 272 130 236 200 220S310 176 360 126S450 40 510 20V300H0Z"/>
-    <path class="c-line" pathLength="1" d="M0 280C90 272 130 236 200 220S310 176 360 126S450 40 510 20"/>
-    <circle style="--n:0" cx="200" cy="220" r="5"/><circle style="--n:1" cx="360" cy="126" r="5"/><circle style="--n:2" cx="510" cy="20" r="7"/>
-  </svg>
   <div class="contact-main">
     <span class="eyebrow">05 — Contact</span>
     <h2 class="display">Let us grow your customers <span class="accent">together.</span></h2>
@@ -824,7 +810,7 @@
     order('h2', '.w'); order('.job', 'strong'); order('.brands ul', 'li');
 
     // Reveal content as it scrolls into view; items in a group follow each other
-    const groups = ['.stat', '.section-head', '.case', '.job', '.agent', '.skill', '.edu > *', '.brands h2, .brands li', '.contact-main > *', '.contact-curve'];
+    const groups = ['.stat', '.section-head', '.case', '.job', '.agent', '.skill', '.edu > *', '.brands h2, .brands li', '.contact-main > *'];
     const counts = new Map();
     const show = new IntersectionObserver(entries => {
       entries.filter(e => e.isIntersecting).forEach((e, i) => {
