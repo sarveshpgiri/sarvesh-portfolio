@@ -395,6 +395,47 @@
     .signal-field { opacity: .55; }
   }
 
+  /* ---------- Third layer: small charts and finishing touches ---------- */
+  /* Headline numbers: $12M/$8M split, falling churn, 10 out of 10 kept, ARR before and after */
+  .viz { display: block; width: 100%; max-width: 220px; margin-top: auto; padding-top: 14px; overflow: visible; }
+  .viz * { transform-box: fill-box; transform-origin: center; }
+  .v-main { fill: var(--accent); }
+  .v-soft { fill: var(--border-strong); }
+  .v-base { stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 3 5; fill: none; }
+  .v-line { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+  .featured .v-main { fill: var(--on-accent); }
+  .featured .v-soft { fill: var(--on-accent); opacity: .4; }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  .viz .grow { transform-origin: 0 50%; }
+  .anim .stat.in .grow { animation: grow-x .9s var(--ease) backwards calc(.35s + var(--i, 0) * 80ms + var(--n, 0) * .35s); }
+  .anim .stat.in .v-line { animation: draw 1.3s ease-in-out backwards .45s; }
+  .anim .stat.in .v-end { animation: pop .4s var(--ease) backwards 1.6s; }
+  .anim .stat.in .v-dot { animation: pop .4s var(--ease) backwards calc(.5s + var(--n) * 90ms); }
+
+  /* Case studies: adoption lift, all on the same scale */
+  .case-tag { width: 160px; }
+  .meter { display: block; height: 5px; margin-top: 8px; border-radius: 3px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--v) * 100%) 100% var(--border); }
+  @keyframes fill { from { background-size: 0 100%; } }
+  .anim .case.in .meter { animation: fill 1.3s var(--ease) backwards calc(.4s + var(--i, 0) * 80ms); }
+
+  /* University logos */
+  @keyframes stamp { 0% { opacity: 0; scale: .5; rotate: -14deg; } 65% { opacity: 1; scale: 1.07; rotate: 2deg; } 100% { scale: 1; rotate: 0deg; } }
+  .anim .edu-card.in .edu-logo { animation: stamp .7s ease-out backwards calc(.25s + var(--i, 0) * 120ms); }
+
+  /* Contact: growth curve and underline */
+  .contact { position: relative; }
+  .contact-curve { position: absolute; z-index: -1; right: 28px; top: 70px; width: 44%; overflow: visible; }
+  .c-line { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: .55; stroke-linecap: round; }
+  .c-area { fill: var(--accent); opacity: .05; }
+  .contact-curve circle { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+  .anim .contact-curve.in .c-line { animation: draw 1.8s ease-in-out backwards .3s; }
+  .anim .contact-curve.in .c-area { animation: fade 1s ease backwards 1.6s; }
+  .anim .contact-curve.in circle { animation: pop .45s var(--ease) backwards calc(.95s + var(--n) * .5s); }
+  .contact h2 .accent { display: inline-block; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 4px; padding-bottom: .1em; }
+  @keyframes underline { from { background-size: 0 4px; } }
+  .anim .contact h2.in .accent { animation: underline .8s var(--ease) backwards .8s; }
+  @media (max-width: 900px) { .contact-curve { display: none; } }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print { .anim .reveal { opacity: 1; animation: none; } }
 </style>
@@ -479,10 +520,10 @@
 
 <!-- ===== IMPACT ===== -->
 <section id="impact" class="wrap stats" aria-label="Impact">
-  <div class="stat featured"><b>$20M</b><span>Book led at ThoughtSpot — $12M enterprise, $8M long tail</span></div>
-  <div class="stat"><b>−12%</b><span>Long-tail churn, opening $500K in expansion</span></div>
-  <div class="stat"><b>100%</b><span>Customer retention at OneTrust</span></div>
-  <div class="stat"><b>+125%</b><span>ARR growth across the OneTrust portfolio</span></div>
+  <div class="stat featured"><b>$20M</b><span>Book led at ThoughtSpot — $12M enterprise, $8M long tail</span><svg class="viz" viewBox="0 0 200 32" aria-hidden="true"><rect class="v-main grow" x="0" y="10" width="118" height="12" rx="4"/><rect class="v-soft grow" style="--n:1" x="122" y="10" width="78" height="12" rx="4"/></svg></div>
+  <div class="stat"><b>−12%</b><span>Long-tail churn, opening $500K in expansion</span><svg class="viz" viewBox="0 0 200 32" aria-hidden="true"><path class="v-base" d="M2 5H198"/><path class="v-line" pathLength="1" d="M2 5C40 5 50 10 78 12S120 20 146 22S180 27 194 27"/><circle class="v-main v-end" cx="194" cy="27" r="4.5"/></svg></div>
+  <div class="stat"><b>100%</b><span>Customer retention at OneTrust</span><svg class="viz" viewBox="0 0 200 32" aria-hidden="true"><circle class="v-main v-dot" style="--n:0" cx="8" cy="16" r="7"/><circle class="v-main v-dot" style="--n:1" cx="28" cy="16" r="7"/><circle class="v-main v-dot" style="--n:2" cx="48" cy="16" r="7"/><circle class="v-main v-dot" style="--n:3" cx="68" cy="16" r="7"/><circle class="v-main v-dot" style="--n:4" cx="88" cy="16" r="7"/><circle class="v-main v-dot" style="--n:5" cx="108" cy="16" r="7"/><circle class="v-main v-dot" style="--n:6" cx="128" cy="16" r="7"/><circle class="v-main v-dot" style="--n:7" cx="148" cy="16" r="7"/><circle class="v-main v-dot" style="--n:8" cx="168" cy="16" r="7"/><circle class="v-main v-dot" style="--n:9" cx="188" cy="16" r="7"/></svg></div>
+  <div class="stat"><b>+125%</b><span>ARR growth across the OneTrust portfolio</span><svg class="viz" viewBox="0 0 200 32" aria-hidden="true"><rect class="v-soft grow" x="0" y="3" width="88" height="11" rx="4"/><rect class="v-main grow" style="--n:1" x="0" y="18" width="198" height="11" rx="4"/></svg></div>
 </section>
 
 <!-- ===== CASE STUDIES ===== -->
@@ -498,7 +539,7 @@
         <h3>National Association of Insurance Commissioners</h3>
         <p>Expansion deal with a 24% increase in adoption.</p>
       </div>
-      <span class="case-tag">Upsell · +24% adoption</span>
+      <span class="case-tag">Upsell · +24% adoption<span class="meter" style="--v:0.24" aria-hidden="true"></span></span>
     </article>
     <article class="case">
       <span class="case-num">500K</span>
@@ -506,7 +547,7 @@
         <h3>Tata Consumer Products</h3>
         <p>Retained the account and expanded it, lifting adoption by a third.</p>
       </div>
-      <span class="case-tag">Upsell · +34% adoption</span>
+      <span class="case-tag">Upsell · +34% adoption<span class="meter" style="--v:0.34" aria-hidden="true"></span></span>
     </article>
     <article class="case">
       <span class="case-num">+56%</span>
@@ -514,7 +555,7 @@
         <h3>Netflix</h3>
         <p>Drove adoption through rigorous training sessions and QBRs.</p>
       </div>
-      <span class="case-tag">Adoption</span>
+      <span class="case-tag">Adoption<span class="meter" style="--v:0.56" aria-hidden="true"></span></span>
     </article>
     <article class="case">
       <span class="case-num">150K</span>
@@ -522,7 +563,7 @@
         <h3>Jivox Analytics</h3>
         <p>AI-driven product launch that built trust and opened an upsell.</p>
       </div>
-      <span class="case-tag">Upsell · +25% adoption</span>
+      <span class="case-tag">Upsell · +25% adoption<span class="meter" style="--v:0.25" aria-hidden="true"></span></span>
     </article>
   </div>
 </section>
@@ -701,6 +742,11 @@
 
 <!-- ===== CONTACT ===== -->
 <section id="contact" class="wrap contact">
+  <svg class="contact-curve" viewBox="0 0 520 300" aria-hidden="true">
+    <path class="c-area" d="M0 280C90 272 130 236 200 220S310 176 360 126S450 40 510 20V300H0Z"/>
+    <path class="c-line" pathLength="1" d="M0 280C90 272 130 236 200 220S310 176 360 126S450 40 510 20"/>
+    <circle style="--n:0" cx="200" cy="220" r="5"/><circle style="--n:1" cx="360" cy="126" r="5"/><circle style="--n:2" cx="510" cy="20" r="7"/>
+  </svg>
   <div class="contact-main">
     <span class="eyebrow">05 — Contact</span>
     <h2 class="display">Let us grow your customers <span class="accent">together.</span></h2>
@@ -778,7 +824,7 @@
     order('h2', '.w'); order('.job', 'strong'); order('.brands ul', 'li');
 
     // Reveal content as it scrolls into view; items in a group follow each other
-    const groups = ['.stat', '.section-head', '.case', '.job', '.agent', '.skill', '.edu > *', '.brands h2, .brands li', '.contact-main > *'];
+    const groups = ['.stat', '.section-head', '.case', '.job', '.agent', '.skill', '.edu > *', '.brands h2, .brands li', '.contact-main > *', '.contact-curve'];
     const counts = new Map();
     const show = new IntersectionObserver(entries => {
       entries.filter(e => e.isIntersecting).forEach((e, i) => {
